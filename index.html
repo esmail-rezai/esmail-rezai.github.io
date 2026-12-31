@@ -61,13 +61,16 @@
     .press-links a:hover{background:#fff;color:#000}
     .festival{border-left:2px solid #aaa;padding-left:22px;margin-top:30px}
     .contact{background:#000000}
+    .direct-email-box{margin-bottom:24px}
+    .direct-email-link{display:inline-block;padding:15px 22px;border:1px solid #fff;background:#fff;color:#000;font-weight:700;font-size:14px;letter-spacing:.06em;margin-top:10px}
+    .direct-email-link:hover{background:transparent;color:#fff}
     .contactlinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
     .contactlinks a{border:1px solid #555;padding:14px 18px}
     .contactlinks a:hover{background:white;color:black}
-    .contact-form{display:grid;gap:14px;max-width:600px}
-    .contact-form input,.contact-form textarea{width:100%;padding:14px 16px;background:#111;border:1px solid #444;color:#fff;font:inherit}
-    .contact-form textarea{min-height:130px;resize:vertical}
-    footer{padding:30px 6vw;color:#888;border-top:1px solid #333;font-size:12px;display:flex;justify-content:space-between;gap:12px}
+    footer{padding:30px 6vw;color:#888;border-top:1px solid #333;font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .footer-links{display:flex;gap:18px;align-items:center}
+    .link-btn{background:transparent;border:0;color:#aaa;padding:0;font-size:12px;text-decoration:underline}
+    .link-btn:hover{color:#fff}
     dialog{background:#101010;color:white;border:1px solid #555;width:min(960px,94vw);max-height:90vh;padding:0}
     dialog::backdrop{background:#000d}
     .modalhead{position:sticky;top:0;background:#111;display:flex;justify-content:space-between;align-items:center;padding:18px 25px;z-index:2}
@@ -166,12 +169,10 @@
 
     <section class="wrap contact" id="contact">
       <h2 id="contactTitle">Contact & profiles</h2>
-      <form class="contact-form" action="https://formspree.io/f/DEINE_ID" method="POST">
-        <input type="text" name="name" placeholder="Name" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <textarea name="message" placeholder="Message" required></textarea>
-        <button class="btn" type="submit">Send</button>
-      </form>
+      <div class="direct-email-box">
+        <div class="eyebrow" id="emailLabel">Direct Email</div>
+        <a class="direct-email-link" id="directEmailLink" href="mailto:[IHRE_EMAIL@BEISPIEL.DE]">[IHRE_EMAIL@BEISPIEL.DE]</a>
+      </div>
       <div class="contactlinks">
         <a href="https://www.instagram.com/esifilm.production/" target="_blank" rel="noopener">Instagram ↗</a>
         <a href="https://www.youtube.com/@EsifilmProduction" target="_blank" rel="noopener">YouTube ↗</a>
@@ -184,7 +185,10 @@
 
   <footer>
     <span>© <span id="year"></span> Esmail Rezai · ESI Film Production</span>
-    <span>Stuttgart, Germany</span>
+    <div class="footer-links">
+      <button type="button" class="link-btn" id="openImprint" data-imprint-label>Impressum</button>
+      <span>Stuttgart, Germany</span>
+    </div>
   </footer>
 
   <dialog id="filmDialog">
@@ -201,12 +205,37 @@
     </div>
   </dialog>
 
+  <dialog id="legalDialog">
+    <div class="modalhead">
+      <strong id="legalTitle">Impressum</strong>
+      <button type="button" id="closeLegal">Close</button>
+    </div>
+    <div class="modalbody">
+      <p id="legalIntro">Bitte ersetzen Sie alle Angaben in eckigen Klammern durch Ihre tatsächlichen Daten (Angaben gemäß § 5 DDG):</p>
+      <p>
+        <strong>Angaben gemäß § 5 DDG:</strong><br>
+        [Vollständiger Name / Vor- und Nachname]<br>
+        ESI Film Production<br>
+        [Straße und Hausnummer]<br>
+        [PLZ und Ort], Deutschland
+      </p>
+      <p>
+        <strong>Kontakt:</strong><br>
+        E-Mail: [Ihre E-Mail-Adresse]<br>
+        Telefon: [Ihre Telefonnummer]
+      </p>
+      <p>
+        <strong>Hinweis:</strong> Bitte prüfen und vervollständigen Sie diese Angaben (sowie ggf. USt-IdNr. oder weitere Pflichtangaben) mit einem seriösen Generator oder rechtlicher Beratung.
+      </p>
+    </div>
+  </dialog>
+
   <script>
     const T = {
-      "en": {"nav": ["HOME", "ABOUT", "DIRECTOR’S STATEMENT", "FILMOGRAPHY", "SHOWREEL", "PROJECTS", "PRESS KIT", "CONTACT"], "showreelTitle": "Showreel", "projectsTitle": "Projects", "pressTitle": "Press Kit", "pressText": "Selected film information and press materials are available on request.", "pressFilms": "View filmography", "pressContact": "Contact", "hero": "FILM DIRECTOR · SCREENWRITER", "sub": "Independent cinema. Human stories. A distinct visual language.", "view": "Explore films", "reel": "Watch director’s reel", "work": "Selected work", "about": "About", "abouttext": "Esmail Rezai is an independent film director and screenwriter based in Stuttgart, Germany. Born in Isfahan, Iran, he began filmmaking in 1999. After studying directing in Tehran, he continued his education in Stuttgart, studying audiovisual media and graduating in communication design with a focus on film and video. His work spans short films, documentaries and music videos. He is the founder of ESI Film Production.", "statement": "Director’s statement", "statementtext": "Cinema is a universal language. I am drawn to people whose stories remain unheard and to the psychological and social forces that shape their lives. Through composition, découpage, editing and rhythm, I seek to unite artistic expression with compelling storytelling and create a dialogue with audiences.", "festival": "Sound Creator was selected for the Egyptian American Film Festival, ANGAELICA and Kuala Lumpur International Film Awards.", "contact": "Contact & profiles", "soon": "In development", "future": "Path of Hope (documentary, planned for 2027) and an untitled feature fiction project are in development.", "trailer": "Watch trailer", "gallery": "Gallery", "close": "Close", "all": "All", "doc": "Documentary", "short": "Short Film", "music": "Music Video", "film": "Film", "poster": "Poster", "note": "Messages are sent directly via the contact form."},
-      "de": {"nav": ["HOME", "ÜBER MICH", "REGIE-STATEMENT", "FILMOGRAFIE", "SHOWREEL", "PROJEKTE", "PRESSEMAPPE", "KONTAKT"], "showreelTitle": "Showreel", "projectsTitle": "Projekte", "pressTitle": "Pressemappe", "pressText": "Ausgewählte Filminformationen und Pressematerialien sind auf Anfrage erhältlich.", "pressFilms": "Filmografie ansehen", "pressContact": "Kontakt", "hero": "FILMREGISSEUR · DREHBUCHAUTOR", "sub": "Unabhängiges Kino. Menschliche Geschichten. Eine eigene Bildsprache.", "view": "Filme entdecken", "reel": "Director’s Reel ansehen", "work": "Ausgewählte Arbeiten", "about": "Über mich", "abouttext": "Esmail Rezai ist ein unabhängiger Filmregisseur und Drehbuchautor mit Sitz in Stuttgart. Geboren in Isfahan, Iran, begann er 1999 mit dem Filmemachen. Nach einem Regiestudium in Teheran studierte er in Stuttgart audiovisuelle Medien und schloss Kommunikationsdesign mit Schwerpunkt Film und Video ab. Er realisiert Kurzfilme, Dokumentarfilme und Musikvideos und gründete ESI Film Production.", "statement": "Regie-Statement", "statementtext": "Kino ist eine universelle Sprache. Mich interessieren Menschen, deren Geschichten ungehört bleiben, sowie die psychologischen und gesellschaftlichen Kräfte, die ihr Leben prägen. Mit Bildkomposition, Découpage, Schnitt und Rhythmus möchte ich künstlerischen Ausdruck und packendes Erzählen verbinden und einen Dialog mit dem Publikum schaffen.", "festival": "Sound Creator wurde für das Egyptian American Film Festival, ANGAELICA und die Kuala Lumpur International Film Awards ausgewählt.", "contact": "Kontakt & Profile", "soon": "In Entwicklung", "future": "Path of Hope (Dokumentarfilm, geplant für 2027) und ein noch unbetitelter Spielfilm befinden sich in Entwicklung.", "trailer": "Trailer ansehen", "gallery": "Galerie", "close": "Schließen", "all": "Alle", "doc": "Dokumentarfilm", "short": "Kurzfilm", "music": "Musikvideo", "film": "Film", "poster": "Plakat", "note": "Nachrichten werden direkt über das Kontaktformular gesendet."},
-      "es": {"nav": ["INICIO", "SOBRE MÍ", "DECLARACIÓN DEL DIRECTOR", "FILMOGRAFÍA", "SHOWREEL", "PROYECTOS", "DOSSIER DE PRENSA", "CONTACTO"], "showreelTitle": "Showreel", "projectsTitle": "Proyectos", "pressTitle": "Dossier de prensa", "pressText": "La información seleccionada sobre las películas y los materiales de prensa están disponibles a petición.", "pressFilms": "Ver filmografía", "pressContact": "Contacto", "hero": "DIRECTOR DE CINE · GUIONISTA", "sub": "Cine independiente. Historias humanas. Un lenguaje visual propio.", "view": "Explorar películas", "reel": "Ver reel del director", "work": "Obras seleccionadas", "about": "Biografía", "abouttext": "Esmail Rezai es un director de cine y guionista independiente radicado en Stuttgart, Alemania. Nació en Isfahán, Irán, y comenzó a hacer cine en 1999. Estudió dirección en Teherán y continuó su formación en Stuttgart, donde estudió medios audiovisuales y se graduó en diseño de comunicación, especializado en cine y vídeo. Su obra incluye cortometrajes, documentales y videoclips. Es fundador de ESI Film Production.", "statement": "Declaración del director", "statementtext": "El cine es un lenguaje universal. Me interesan las personas cuyas historias rara vez se escuchan y las fuerzas psicológicas y sociales que moldean sus vidas. Mediante la composición, el découpage, el montaje y el ritmo, busco unir la expresión artística con una narración poderosa y abrir un diálogo con el público.", "festival": "Sound Creator fue seleccionado para el Egyptian American Film Festival, ANGAELICA y los Kuala Lumpur International Film Awards.", "contact": "Contacto y perfiles", "soon": "En desarrollo", "future": "Path of Hope (documental previsto para 2027) y un largometraje de ficción aún sin título están en desarrollo.", "trailer": "Ver tráiler", "gallery": "Galería", "close": "Cerrar", "all": "Todas", "doc": "Documental", "short": "Cortometraje", "music": "Videoclip", "film": "Película", "poster": "Cartel", "note": "Los mensajes se envían directamente a través del formulario de contacto."},
-      "fr": {"nav": ["ACCUEIL", "À PROPOS", "NOTE DU RÉALISATEUR", "FILMOGRAPHIE", "BANDE DÉMO", "PROJETS", "DOSSIER DE PRESSE", "CONTACT"], "showreelTitle": "Bande démo", "projectsTitle": "Projets", "pressTitle": "Dossier de presse", "pressText": "Les informations sur les films et les documents de presse sont disponibles sur demande.", "pressFilms": "Voir la filmographie", "pressContact": "Contact", "hero": "RÉALISATEUR · SCÉNARISTE", "sub": "Cinéma indépendant. Histoires humaines. Un langage visuel singulier.", "view": "Découvrir les films", "reel": "Voir la bande démo", "work": "Œuvres sélectionnées", "about": "Biographie", "abouttext": "Esmail Rezai est un réalisateur et scénariste indépendant installé à Stuttgart, en Allemagne. Né à Ispahan, en Iran, il réalise des films depuis 1999. Après des études de réalisation à Téhéran, il poursuit sa formation à Stuttgart, en médias audiovisuels puis en design de communication, spécialité cinéma et vidéo. Il réalise des courts métrages, des documentaires et des clips. Il est le fondateur d’ESI Film Production.", "statement": "Note d’intention", "statementtext": "Le cinéma est un langage universel. Je m’intéresse aux personnes dont les histoires restent inaudibles et aux forces psychologiques et sociales qui façonnent leur vie. Par la composition, le découpage, le montage et le rythme, je cherche à unir expression artistique et récit captivant, pour ouvrir un dialogue avec le public.", "festival": "Sound Creator a été sélectionné à l’Egyptian American Film Festival, à ANGAELICA et aux Kuala Lumpur International Film Awards.", "contact": "Contact et profils", "soon": "En développement", "future": "Path of Hope (documentaire prévu pour 2027) et un long métrage de fiction sans titre sont en développement.", "trailer": "Voir la bande-annonce", "gallery": "Galerie", "close": "Fermer", "all": "Tous", "doc": "Documentaire", "short": "Court métrage", "music": "Clip musical", "film": "Film", "poster": "Affiche", "note": "Les messages sont envoyés directement via le formulaire de contact."}
+      "en": {"nav": ["HOME", "ABOUT", "DIRECTOR’S STATEMENT", "FILMOGRAPHY", "SHOWREEL", "PROJECTS", "PRESS KIT", "CONTACT"], "showreelTitle": "Showreel", "projectsTitle": "Projects", "pressTitle": "Press Kit", "pressText": "Selected film information and press materials are available on request.", "pressFilms": "View filmography", "pressContact": "Contact", "hero": "FILM DIRECTOR · SCREENWRITER", "sub": "Independent cinema. Human stories. A distinct visual language.", "view": "Explore films", "reel": "Watch director’s reel", "work": "Selected work", "about": "About", "abouttext": "Esmail Rezai is an independent film director and screenwriter based in Stuttgart, Germany. Born in Isfahan, Iran, he began filmmaking in 1999. After studying directing in Tehran, he continued his education in Stuttgart, studying audiovisual media and graduating in communication design with a focus on film and video. His work spans short films, documentaries and music videos. He is the founder of ESI Film Production.", "statement": "Director’s statement", "statementtext": "Cinema is a universal language. I am drawn to people whose stories remain unheard and to the psychological and social forces that shape their lives. Through composition, découpage, editing and rhythm, I seek to unite artistic expression with compelling storytelling and create a dialogue with audiences.", "festival": "Sound Creator was selected for the Egyptian American Film Festival, ANGAELICA and Kuala Lumpur International Film Awards.", "contact": "Contact & profiles", "emailLabel": "Direct Email", "soon": "In development", "future": "Path of Hope (documentary, planned for 2027) and an untitled feature fiction project are in development.", "trailer": "Watch trailer", "gallery": "Gallery", "close": "Close", "all": "All", "doc": "Documentary", "short": "Short Film", "music": "Music Video", "film": "Film", "poster": "Poster", "note": "Reach out directly by email or via the linked profiles.", "imprint": "Imprint"},
+      "de": {"nav": ["HOME", "ÜBER MICH", "REGIE-STATEMENT", "FILMOGRAFIE", "SHOWREEL", "PROJEKTE", "PRESSEMAPPE", "KONTAKT"], "showreelTitle": "Showreel", "projectsTitle": "Projekte", "pressTitle": "Pressemappe", "pressText": "Ausgewählte Filminformationen und Pressematerialien sind auf Anfrage erhältlich.", "pressFilms": "Filmografie ansehen", "pressContact": "Kontakt", "hero": "FILMREGISSEUR · DREHBUCHAUTOR", "sub": "Unabhängiges Kino. Menschliche Geschichten. Eine eigene Bildsprache.", "view": "Filme entdecken", "reel": "Director’s Reel ansehen", "work": "Ausgewählte Arbeiten", "about": "Über mich", "abouttext": "Esmail Rezai ist ein unabhängiger Filmregisseur und Drehbuchautor mit Sitz in Stuttgart. Geboren in Isfahan, Iran, begann er 1999 mit dem Filmemachen. Nach einem Regiestudium in Teheran studierte er in Stuttgart audiovisuelle Medien und schloss Kommunikationsdesign mit Schwerpunkt Film und Video ab. Er realisiert Kurzfilme, Dokumentarfilme und Musikvideos und gründete ESI Film Production.", "statement": "Regie-Statement", "statementtext": "Kino ist eine universelle Sprache. Mich interessieren Menschen, deren Geschichten ungehört bleiben, sowie die psychologischen und gesellschaftlichen Kräfte, die ihr Leben prägen. Mit Bildkomposition, Découpage, Schnitt und Rhythmus möchte ich künstlerischen Ausdruck und packendes Erzählen verbinden und einen Dialog mit dem Publikum schaffen.", "festival": "Sound Creator wurde für das Egyptian American Film Festival, ANGAELICA und die Kuala Lumpur International Film Awards ausgewählt.", "contact": "Kontakt & Profile", "emailLabel": "Direkte E-Mail", "soon": "In Entwicklung", "future": "Path of Hope (Dokumentarfilm, geplant für 2027) und ein noch unbetitelter Spielfilm befinden sich in Entwicklung.", "trailer": "Trailer ansehen", "gallery": "Galerie", "close": "Schließen", "all": "Alle", "doc": "Dokumentarfilm", "short": "Kurzfilm", "music": "Musikvideo", "film": "Film", "poster": "Plakat", "note": "Kontaktaufnahme direkt per E-Mail oder über die verlinkten Profile.", "imprint": "Impressum"},
+      "es": {"nav": ["INICIO", "SOBRE MÍ", "DECLARACIÓN DEL DIRECTOR", "FILMOGRAFÍA", "SHOWREEL", "PROYECTOS", "DOSSIER DE PRENSA", "CONTACTO"], "showreelTitle": "Showreel", "projectsTitle": "Proyectos", "pressTitle": "Dossier de prensa", "pressText": "La información seleccionada sobre las películas y los materiales de prensa están disponibles a petición.", "pressFilms": "Ver filmografía", "pressContact": "Contacto", "hero": "DIRECTOR DE CINE · GUIONISTA", "sub": "Cine independiente. Historias humanas. Un lenguaje visual propio.", "view": "Explorar películas", "reel": "Ver reel del director", "work": "Obras seleccionadas", "about": "Biografía", "abouttext": "Esmail Rezai es un director de cine y guionista independiente radicado en Stuttgart, Alemania. Nació en Isfahán, Irán, y comenzó a hacer cine en 1999. Estudió dirección en Teherán y continuó su formación en Stuttgart, donde estudió medios audiovisuales y se graduó en diseño de comunicación, especializado en cine y vídeo. Su obra incluye cortometrajes, documentales y videoclips. Es fundador de ESI Film Production.", "statement": "Declaración del director", "statementtext": "El cine es un lenguaje universal. Me interesan las personas cuyas historias rara vez se escuchan y las fuerzas psicológicas y sociales que moldean sus vidas. Mediante la composición, el découpage, el montaje y el ritmo, busco unir la expresión artística con una narración poderosa y abrir un diálogo con el público.", "festival": "Sound Creator fue seleccionado para el Egyptian American Film Festival, ANGAELICA y los Kuala Lumpur International Film Awards.", "contact": "Contacto y perfiles", "emailLabel": "Correo directo", "soon": "En desarrollo", "future": "Path of Hope (documental previsto para 2027) y un largometraje de ficción aún sin título están en desarrollo.", "trailer": "Ver tráiler", "gallery": "Galería", "close": "Cerrar", "all": "Todas", "doc": "Documental", "short": "Cortometraje", "music": "Videoclip", "film": "Película", "poster": "Cartel", "note": "Contacto directo por correo electrónico o a través de los perfiles enlazados.", "imprint": "Aviso legal"},
+      "fr": {"nav": ["ACCUEIL", "À PROPOS", "NOTE DU RÉALISATEUR", "FILMOGRAPHIE", "BANDE DÉMO", "PROJETS", "DOSSIER DE PRESSE", "CONTACT"], "showreelTitle": "Bande démo", "projectsTitle": "Projets", "pressTitle": "Dossier de presse", "pressText": "Les informations sur les films et les documents de presse sont disponibles sur demande.", "pressFilms": "Voir la filmographie", "pressContact": "Contact", "hero": "RÉALISATEUR · SCÉNARISTE", "sub": "Cinéma indépendant. Histoires humaines. Un langage visuel singulier.", "view": "Découvrir les films", "reel": "Voir la bande démo", "work": "Œuvres sélectionnées", "about": "Biographie", "abouttext": "Esmail Rezai est un réalisateur et scénariste indépendant installé à Stuttgart, en Allemagne. Né à Ispahan, en Iran, il réalise des films depuis 1999. Après des études de réalisation à Téhéran, il poursuit sa formation à Stuttgart, en médias audiovisuels puis en design de comunicación, spécialité cinéma et vidéo. Il réalise des courts métrages, des documentaires et des clips. Il est le fondateur d’ESI Film Production.", "statement": "Note d’intention", "statementtext": "Le cinéma est un langage universel. Je m’intéresse aux personnes dont les histoires restent inaudibles et aux forces psychologiques et sociales qui façonnent leur vie. Par la composition, le découpage, le montage et le rythme, je cherche à unir expression artistique et récit captivant, pour ouvrir un dialogue avec le public.", "festival": "Sound Creator a été sélectionné à l’Egyptian American Film Festival, à ANGAELICA et aux Kuala Lumpur International Film Awards.", "contact": "Contact et profils", "emailLabel": "E-mail direct", "soon": "En développement", "future": "Path of Hope (documentaire prévu pour 2027) et un long métrage de fiction sans titre sont en développement.", "trailer": "Voir la bande-annonce", "gallery": "Galerie", "close": "Fermer", "all": "Tous", "doc": "Documentaire", "short": "Court métrage", "music": "Clip musical", "film": "Film", "poster": "Affiche", "note": "Contact direct par e-mail ou via les profils liés.", "imprint": "Mentions légales"}
     };
 
     const films = [
@@ -241,10 +270,12 @@
           workTitle: 'work', aboutTitle: 'about', aboutText: 'abouttext',
           statementTitle: 'statement', statementText: 'statementtext',
           festivalText: 'festival', futureTitle: 'soon', futureText: 'future',
-          contactTitle: 'contact', contactNote: 'note', closeModal: 'close',
-          galleryTitle: 'gallery', showreelTitle: 'showreelTitle',
-          projectsTitle: 'projectsTitle', pressTitle: 'pressTitle',
-          pressText: 'pressText', pressFilmsLink: 'pressFilms', pressContactLink: 'pressContact'
+          contactTitle: 'contact', emailLabel: 'emailLabel', contactNote: 'note',
+          closeModal: 'close', closeLegal: 'close', galleryTitle: 'gallery',
+          showreelTitle: 'showreelTitle', projectsTitle: 'projectsTitle',
+          pressTitle: 'pressTitle', pressText: 'pressText',
+          pressFilmsLink: 'pressFilms', pressContactLink: 'pressContact',
+          openImprint: 'imprint', legalTitle: 'imprint'
         })) {
           if ($(id)) $(id).textContent = tr()[key];
         }
@@ -314,6 +345,18 @@
       if ($('filmDialog') && typeof $('filmDialog').showModal === 'function') {
         $('filmDialog').showModal();
       }
+    }
+
+    if ($('openImprint') && $('legalDialog') && typeof $('legalDialog').showModal === 'function') {
+      $('openImprint').onclick = () => $('legalDialog').showModal();
+    }
+    if ($('closeLegal') && $('legalDialog')) {
+      $('legalDialog').onclick = () => $('legalDialog').close();
+    }
+    if ($('legalDialog')) {
+      $('legalDialog').addEventListener('click', e => {
+        if (e.target === $('legalDialog')) $('legalDialog').close();
+      });
     }
 
     document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
