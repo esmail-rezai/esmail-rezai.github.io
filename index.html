@@ -51,7 +51,7 @@
     .about{background:#000000;display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.4fr);gap:clamp(24px,6vw,100px);align-items:center}
     .about img{width:100%;max-height:650px;object-fit:cover;object-position:center 25%;background:#111}
     .copy{font-size:clamp(16px,1.5vw,20px);line-height:1.75;color:#d1d1d1;max-width:850px}
-    .statement{max-width:1100px}
+    .statement{max-width:none}
     .smallnote{font-size:14px;color:#999}
     .section-intro{max-width:760px}
     .showreel-frame{position:relative;width:100%;aspect-ratio:16/9;background:#080808;margin-top:30px}
@@ -60,8 +60,8 @@
     .press-links a{border:1px solid #555;padding:13px 18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
     .press-links a:hover{background:#fff;color:#000}
     .festival{border-left:2px solid #aaa;padding-left:22px;margin-top:30px}
-    .laurels-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(18px,3.5vw,56px);width:100%;margin:28px 0 40px}
-    .laurels-row img{width:100%;max-width:100%;height:clamp(130px,18vw,250px);object-fit:contain;opacity:.96}
+    .laurels-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(18px,4vw,64px);width:100%;margin:28px 0 40px}
+    .laurels-row img{width:100%;max-width:100%;height:clamp(150px,20vw,280px);object-fit:contain;opacity:.98}
     .contact{background:#000000}
     .direct-email-box{margin-bottom:24px}
     .direct-email-link{display:inline-block;padding:15px 22px;border:1px solid #fff;background:#fff;color:#000;font-weight:700;font-size:14px;letter-spacing:.06em;margin-top:10px}
@@ -83,8 +83,8 @@
     .gallery img{width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#1d1d1d}
     a:focus-visible,button:focus-visible{outline:3px solid #f4c96d;outline-offset:3px}
     @media(max-width:1100px){header{align-items:flex-start;flex-wrap:wrap;background:#000000ee;padding:14px 18px}.right{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{gap:10px;justify-content:flex-start}nav a{font-size:9px}}
-    @media(max-width:800px){header{align-items:flex-start;flex-wrap:wrap;background:#000000ee;padding:14px 18px}.right{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{gap:10px;justify-content:flex-start}nav a{font-size:9px}.hero{min-height:82svh;padding:170px 20px 65px;background-position:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.about img{max-width:430px}.wrap{padding:65px 20px}.laurels-row{gap:14px}.laurels-row img{height:clamp(95px,21vw,150px)}}
-    @media(max-width:480px){.grid{grid-template-columns:1fr}.hero h1{font-size:clamp(46px,12vw,76px)}.gallery{grid-template-columns:1fr}.gallery img{height:auto}.card h3{font-size:19px}.laurels-row{gap:10px}.laurels-row img{height:clamp(72px,22vw,105px)}}
+    @media(max-width:800px){header{align-items:flex-start;flex-wrap:wrap;background:#000000ee;padding:14px 18px}.right{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{gap:10px;justify-content:flex-start}nav a{font-size:9px}.hero{min-height:82svh;padding:170px 20px 65px;background-position:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.about img{max-width:430px}.wrap{padding:65px 20px}.laurels-row{gap:14px}.laurels-row img{height:clamp(100px,22vw,160px)}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.hero h1{font-size:clamp(46px,12vw,76px)}.gallery{grid-template-columns:1fr}.gallery img{height:auto}.card h3{font-size:19px}.laurels-row{gap:10px}.laurels-row img{height:clamp(76px,23vw,115px)}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
   </style>
 </head>
@@ -144,9 +144,9 @@
       <p class="copy" id="statementText"></p>
       <p class="copy festival" id="festivalText"></p>
       <div class="laurels-row" aria-label="Festival selections for Sound Creator">
-        <img src="laurel1" alt="Egyptian American Film Festival Selection" loading="lazy">
-        <img src="laurel2" alt="ANGAELICA Festival Selection" loading="lazy">
-        <img src="laurel3" alt="Kuala Lumpur International Film Awards Selection" loading="lazy">
+        <img src="laurel1.webp" alt="Egyptian American Film Festival Selection" loading="lazy">
+        <img src="laurel2.webp" alt="ANGAELICA Festival Selection" loading="lazy">
+        <img src="laurel3.webp" alt="Kuala Lumpur International Film Awards Selection" loading="lazy">
       </div>
       <h3 id="futureTitle">In development</h3>
       <p class="copy" id="futureText"></p>
