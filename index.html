@@ -60,8 +60,8 @@
     .press-links a{border:1px solid #555;padding:13px 18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
     .press-links a:hover{background:#fff;color:#000}
     .festival{border-left:2px solid #aaa;padding-left:22px;margin-top:30px}
-    .laurels{display:flex;align-items:center;justify-content:flex-start;gap:28px;flex-wrap:wrap;margin:24px 0 36px}
-    .laurels img{height:84px;width:auto;max-width:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
+    .laurels-row{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:28px;flex-wrap:nowrap;overflow-x:auto;margin:24px 0 36px;padding-bottom:6px}
+    .laurel-badge{flex:0 0 auto;width:210px;height:124px;display:block}
     .contact{background:#000000}
     .direct-email-box{margin-bottom:24px}
     .direct-email-link{display:inline-block;padding:15px 22px;border:1px solid #fff;background:#fff;color:#000;font-weight:700;font-size:14px;letter-spacing:.06em;margin-top:10px}
@@ -84,7 +84,7 @@
     a:focus-visible,button:focus-visible{outline:3px solid #f4c96d;outline-offset:3px}
     @media(max-width:1100px){header{align-items:flex-start;flex-wrap:wrap;background:#000000ee;padding:14px 18px}.right{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{gap:10px;justify-content:flex-start}nav a{font-size:9px}}
     @media(max-width:800px){header{align-items:flex-start;flex-wrap:wrap;background:#000000ee;padding:14px 18px}.right{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{gap:10px;justify-content:flex-start}nav a{font-size:9px}.hero{min-height:82svh;padding:170px 20px 65px;background-position:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.about img{max-width:430px}.wrap{padding:65px 20px}}
-    @media(max-width:480px){.grid{grid-template-columns:1fr}.hero h1{font-size:clamp(46px,12vw,76px)}.gallery{grid-template-columns:1fr}.gallery img{height:auto}.card h3{font-size:19px}.laurels{gap:16px}.laurels img{height:68px}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.hero h1{font-size:clamp(46px,12vw,76px)}.gallery{grid-template-columns:1fr}.gallery img{height:auto}.card h3{font-size:19px}.laurels-row{gap:14px}.laurel-badge{width:155px;height:96px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
   </style>
 </head>
@@ -143,10 +143,50 @@
       <h2 id="statementTitle">Director’s statement</h2>
       <p class="copy" id="statementText"></p>
       <p class="copy festival" id="festivalText"></p>
-      <div class="laurels" aria-label="Festival selections for Sound Creator">
-        <img src="laurel-eaff.png" alt="Egyptian American Film Festival Selection" loading="lazy">
-        <img src="laurel-angaelica.png" alt="ANGAELICA Festival Selection" loading="lazy">
-        <img src="laurel-klifa.png" alt="Kuala Lumpur International Film Awards Selection" loading="lazy">
+      <div class="laurels-row" aria-label="Festival selections for Sound Creator">
+        <svg class="laurel-badge" viewBox="0 0 240 140" role="img" aria-label="Egyptian American Film Festival Official Selection">
+          <g fill="none" stroke="#e8e2d5" stroke-width="2.2" stroke-linecap="round">
+            <path d="M56 116 C28 96, 20 56, 44 22"/>
+            <path d="M40 102 L26 98 M34 86 L20 84 M30 70 L18 68 M30 54 L20 49 M35 39 L27 32"/>
+            <path d="M52 108 L44 120 M44 96 L33 106 M38 82 L26 89 M36 67 L24 72 M38 52 L28 54"/>
+            <path d="M184 116 C212 96, 220 56, 196 22"/>
+            <path d="M200 102 L214 98 M206 86 L220 84 M210 70 L222 68 M210 54 L220 49 M205 39 L213 32"/>
+            <path d="M188 108 L196 120 M196 96 L207 106 M202 82 L214 89 M204 67 L216 72 M202 52 L212 54"/>
+          </g>
+          <text x="120" y="34" text-anchor="middle" fill="#d6d2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">OFFICIAL SELECTION</text>
+          <text x="120" y="62" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="11.5" font-weight="700" letter-spacing="1">EGYPTIAN AMERICAN</text>
+          <text x="120" y="77" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="11.5" font-weight="700" letter-spacing="1">FILM FESTIVAL</text>
+          <text x="120" y="102" text-anchor="middle" fill="#d6d2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="1.5">SOUND CREATOR</text>
+        </svg>
+
+        <svg class="laurel-badge" viewBox="0 0 240 140" role="img" aria-label="ANGAELICA Festival Official Selection">
+          <g fill="none" stroke="#e8e2d5" stroke-width="2.2" stroke-linecap="round">
+            <path d="M56 116 C28 96, 20 56, 44 22"/>
+            <path d="M40 102 L26 98 M34 86 L20 84 M30 70 L18 68 M30 54 L20 49 M35 39 L27 32"/>
+            <path d="M52 108 L44 120 M44 96 L33 106 M38 82 L26 89 M36 67 L24 72 M38 52 L28 54"/>
+            <path d="M184 116 C212 96, 220 56, 196 22"/>
+            <path d="M200 102 L214 98 M206 86 L220 84 M210 70 L222 68 M210 54 L220 49 M205 39 L213 32"/>
+            <path d="M188 108 L196 120 M196 96 L207 106 M202 82 L214 89 M204 67 L216 72 M202 52 L212 54"/>
+          </g>
+          <text x="120" y="34" text-anchor="middle" fill="#d6d2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">OFFICIAL SELECTION</text>
+          <text x="120" y="69" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="14" font-weight="700" letter-spacing="2">ANGAELICA</text>
+          <text x="120" y="102" text-anchor="middle" fill="#d6d2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="1.5">SOUND CREATOR</text>
+        </svg>
+
+        <svg class="laurel-badge" viewBox="0 0 240 140" role="img" aria-label="Kuala Lumpur International Film Awards Official Selection">
+          <g fill="none" stroke="#e8e2d5" stroke-width="2.2" stroke-linecap="round">
+            <path d="M56 116 C28 96, 20 56, 44 22"/>
+            <path d="M40 102 L26 98 M34 86 L20 84 M30 70 L18 68 M30 54 L20 49 M35 39 L27 32"/>
+            <path d="M52 108 L44 120 M44 96 L33 106 M38 82 L26 89 M36 67 L24 72 M38 52 L28 54"/>
+            <path d="M184 116 C212 96, 220 56, 196 22"/>
+            <path d="M200 102 L214 98 M206 86 L220 84 M210 70 L222 68 M210 54 L220 49 M205 39 L213 32"/>
+            <path d="M188 108 L196 120 M196 96 L207 106 M202 82 L214 89 M204 67 L216 72 M202 52 L212 54"/>
+          </g>
+          <text x="120" y="34" text-anchor="middle" fill="#d6d2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">OFFICIAL SELECTION</text>
+          <text x="120" y="62" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="1">KUALA LUMPUR INTL</text>
+          <text x="120" y="77" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="1">FILM AWARDS</text>
+          <text x="120" y="102" text-anchor="middle" fill="#d6d2c8" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="1.5">SOUND CREATOR</text>
+        </svg>
       </div>
       <h3 id="futureTitle">In development</h3>
       <p class="copy" id="futureText"></p>
@@ -357,7 +397,7 @@
       $('openImprint').onclick = () => $('legalDialog').showModal();
     }
     if ($('closeLegal') && $('legalDialog')) {
-      $('closeLegal').onclick = () => $('legalDialog').close();
+      $('legalDialog').onclick = () => $('legalDialog').close();
     }
     if ($('legalDialog')) {
       $('legalDialog').addEventListener('click', e => {
