@@ -79,30 +79,30 @@
     .link-btn{background:transparent;border:0;color:#aaa;padding:0;font-size:12px;text-decoration:underline;transition:color .2s}
     .link-btn:hover{color:#fff}
 
-    /* Klar spürbare Origin-Aware Überblende für Fenster */
-    .overlay-backdrop{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:24px 18px;background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
-    .overlay-backdrop.is-open{display:flex;animation:overlayFadeIn .52s cubic-bezier(0.22,1,0.36,1) both}
-    .overlay-backdrop.is-closing{display:flex;pointer-events:none;animation:overlayFadeOut .4s cubic-bezier(0.22,1,0.36,1) both}
-    .overlay-panel{--origin-x:0px;--origin-y:48px;--origin-scale:.14;background:#101010;color:white;border:1px solid #525252;width:min(960px,94vw);max-height:90vh;overflow-y:auto;padding:0;box-shadow:0 32px 90px rgba(0,0,0,.9);transform-origin:50% 50%}
-    .overlay-backdrop.is-open .overlay-panel{animation:originAwareIn .64s cubic-bezier(0.16,1,0.3,1) both}
-    .overlay-backdrop.is-closing .overlay-panel{animation:originAwareOut .4s cubic-bezier(0.22,1,0.36,1) both}
+    /* Klar sichtbare, fließende Origin-Aware Überblende */
+    .overlay-backdrop{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:24px 18px;background:rgba(0,0,0,.88);backdrop-filter:blur(10px)}
+    .overlay-backdrop.is-open{display:flex;animation:overlayFadeIn .62s cubic-bezier(0.22,1,0.36,1) both}
+    .overlay-backdrop.is-closing{display:flex;pointer-events:none;animation:overlayFadeOut .46s cubic-bezier(0.22,1,0.36,1) both}
+    .overlay-panel{--origin-x:0px;--origin-y:90px;--origin-scale:.04;--origin-tilt:-2.2deg;background:#101010;color:white;border:1px solid #5c5c5c;width:min(960px,94vw);max-height:90vh;overflow-y:auto;padding:0;box-shadow:0 36px 110px rgba(0,0,0,.95);transform-origin:50% 50%}
+    .overlay-backdrop.is-open .overlay-panel{animation:originAwareIn .78s cubic-bezier(0.16,1,0.3,1) both}
+    .overlay-backdrop.is-closing .overlay-panel{animation:originAwareOut .46s cubic-bezier(0.22,1,0.36,1) both}
 
     @keyframes overlayFadeIn{
       from{opacity:0;background:rgba(0,0,0,0);backdrop-filter:blur(0px)}
-      to{opacity:1;background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
+      to{opacity:1;background:rgba(0,0,0,.88);backdrop-filter:blur(10px)}
     }
     @keyframes overlayFadeOut{
-      from{opacity:1;background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
+      from{opacity:1;background:rgba(0,0,0,.88);backdrop-filter:blur(10px)}
       to{opacity:0;background:rgba(0,0,0,0);backdrop-filter:blur(0px)}
     }
     @keyframes originAwareIn{
-      0%{opacity:0;transform:translate3d(var(--origin-x),var(--origin-y),0) scale(var(--origin-scale))}
-      55%{opacity:1}
-      100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+      0%{opacity:0;transform:translate3d(calc(var(--origin-x) * 1.25),calc(var(--origin-y) * 1.25),0) rotate(var(--origin-tilt)) scale(var(--origin-scale))}
+      45%{opacity:1}
+      100%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
     }
     @keyframes originAwareOut{
-      0%{opacity:1;transform:translate3d(0,0,0) scale(1)}
-      100%{opacity:0;transform:translate3d(calc(var(--origin-x) * .7),calc(var(--origin-y) * .7),0) scale(var(--origin-scale))}
+      0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+      100%{opacity:0;transform:translate3d(calc(var(--origin-x) * .85),calc(var(--origin-y) * .85),0) rotate(var(--origin-tilt)) scale(var(--origin-scale))}
     }
 
     .modalhead{position:sticky;top:0;background:#111;display:flex;justify-content:space-between;align-items:center;padding:18px 25px;z-index:2;border-bottom:1px solid #242424}
@@ -302,8 +302,9 @@
       if (!panel) return;
       if (!sourceEl || typeof sourceEl.getBoundingClientRect !== 'function') {
         panel.style.setProperty('--origin-x', '0px');
-        panel.style.setProperty('--origin-y', '48px');
-        panel.style.setProperty('--origin-scale', '.14');
+        panel.style.setProperty('--origin-y', '90px');
+        panel.style.setProperty('--origin-scale', '.04');
+        panel.style.setProperty('--origin-tilt', '-2.2deg');
         return;
       }
       const rect = sourceEl.getBoundingClientRect();
@@ -313,10 +314,11 @@
       const viewportCenterY = window.innerHeight / 2;
       const dx = Math.round(sourceCenterX - viewportCenterX);
       const dy = Math.round(sourceCenterY - viewportCenterY);
-      const scale = Math.max(0.12, Math.min(0.45, rect.width / Math.min(window.innerWidth * 0.94, 960)));
+      const tilt = (dx < 0 ? -2.4 : 2.4).toFixed(1) + 'deg';
       panel.style.setProperty('--origin-x', dx + 'px');
       panel.style.setProperty('--origin-y', dy + 'px');
-      panel.style.setProperty('--origin-scale', scale.toFixed(3));
+      panel.style.setProperty('--origin-scale', '.04');
+      panel.style.setProperty('--origin-tilt', tilt);
     }
 
     function openOverlay(el, sourceEl) {
@@ -349,7 +351,7 @@
         closeTimers.delete(el);
         el.classList.remove('is-closing');
         if (typeof afterClose === 'function') afterClose();
-      }, 400);
+      }, 460);
       closeTimers.set(el, timer);
     }
 
