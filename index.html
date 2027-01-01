@@ -33,17 +33,17 @@
     .hero h1{font-family:var(--font-display);font-size:clamp(54px,10.5vw,152px);line-height:.92;margin:18px 0;letter-spacing:.02em;font-weight:800}
     .hero p{font-size:clamp(15px,2vw,23px);max-width:620px;line-height:1.45}
     .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-    .btn{display:inline-block;padding:15px 23px;border:1px solid #fff;background:#fff;color:#000;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+    .btn{display:inline-block;padding:15px 23px;border:1px solid #fff;background:#fff;color:#000;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.12em;transition:background .2s,color .2s}
     .btn.outline{background:transparent;color:#fff}
     .wrap{padding:110px clamp(20px,6vw,100px);border-top:1px solid #202020}
     h2{font-family:var(--font-display);font-size:clamp(34px,5vw,68px);margin:0 0 35px;letter-spacing:.02em;font-weight:700}
     h3{font-family:var(--font-display);font-weight:700;letter-spacing:.02em}
     .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-    .filters button{border:1px solid #444;background:transparent;color:#ddd;padding:9px 15px}
+    .filters button{border:1px solid #444;background:transparent;color:#ddd;padding:9px 15px;transition:background .2s,color .2s}
     .filters button.on{background:#eee;color:#111}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 18px}
     .card{cursor:pointer;border:0;background:transparent;color:white;text-align:left;padding:0}
-    .card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;transition:transform .35s;filter:brightness(.9)}
+    .card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;transition:transform .35s,filter .35s;filter:brightness(.9)}
     .card:hover img{transform:scale(1.025);filter:brightness(1)}
     .card .frame{overflow:hidden;background:#111}
     .card h3{font-size:19px;margin:14px 0 5px;letter-spacing:.02em}
@@ -62,26 +62,32 @@
     .modal-yt-link{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cfcac0;text-decoration:underline}
     .modal-yt-link:hover{color:#fff}
     .press-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-    .press-links a{border:1px solid #555;padding:13px 18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+    .press-links a{border:1px solid #555;padding:13px 18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}
     .press-links a:hover{background:#fff;color:#000}
     .festival{border-left:2px solid #aaa;padding-left:22px;margin-top:30px}
     .laurels-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(18px,4vw,64px);width:100%;margin:28px 0 40px}
     .laurels-row img{width:100%;max-width:100%;height:clamp(150px,20vw,280px);object-fit:contain;opacity:.98}
     .contact{background:#000000}
     .direct-email-box{margin-bottom:24px}
-    .direct-email-link{display:inline-block;padding:15px 22px;border:1px solid #fff;background:#fff;color:#000;font-weight:700;font-size:14px;letter-spacing:.06em;margin-top:10px}
+    .direct-email-link{display:inline-block;padding:15px 22px;border:1px solid #fff;background:#fff;color:#000;font-weight:700;font-size:14px;letter-spacing:.06em;margin-top:10px;transition:background .2s,color .2s}
     .direct-email-link:hover{background:transparent;color:#fff}
     .contactlinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
-    .contactlinks a{border:1px solid #555;padding:14px 18px}
+    .contactlinks a{border:1px solid #555;padding:14px 18px;transition:background .2s,color .2s}
     .contactlinks a:hover{background:white;color:black}
     footer{padding:30px 6vw;color:#888;border-top:1px solid #333;font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
     .footer-links{display:flex;gap:18px;align-items:center}
-    .link-btn{background:transparent;border:0;color:#aaa;padding:0;font-size:12px;text-decoration:underline}
+    .link-btn{background:transparent;border:0;color:#aaa;padding:0;font-size:12px;text-decoration:underline;transition:color .2s}
     .link-btn:hover{color:#fff}
-    dialog{background:#101010;color:white;border:1px solid #555;width:min(960px,94vw);max-height:90vh;padding:0}
-    dialog::backdrop{background:#000d}
-    .modalhead{position:sticky;top:0;background:#111;display:flex;justify-content:space-between;align-items:center;padding:18px 25px;z-index:2}
-    .modalhead button{background:transparent;color:white;border:1px solid #777;padding:8px 12px}
+
+    /* Sanfte, elegante Fenster-Overlays */
+    .overlay-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:rgba(0,0,0,0);backdrop-filter:blur(0px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s cubic-bezier(0.22,1,0.36,1),background .28s cubic-bezier(0.22,1,0.36,1),backdrop-filter .28s cubic-bezier(0.22,1,0.36,1),visibility 0s linear .28s}
+    .overlay-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto;background:rgba(0,0,0,.82);backdrop-filter:blur(4px);transition:opacity .32s cubic-bezier(0.22,1,0.36,1),background .32s cubic-bezier(0.22,1,0.36,1),backdrop-filter .32s cubic-bezier(0.22,1,0.36,1),visibility 0s linear 0s}
+    .overlay-panel{background:#101010;color:white;border:1px solid #444;width:min(960px,94vw);max-height:90vh;overflow-y:auto;padding:0;box-shadow:0 24px 70px rgba(0,0,0,.75);opacity:0;transform:translateY(16px) scale(.985);transition:opacity .28s cubic-bezier(0.22,1,0.36,1),transform .28s cubic-bezier(0.22,1,0.36,1)}
+    .overlay-backdrop.is-open .overlay-panel{opacity:1;transform:translateY(0) scale(1);transition:opacity .36s cubic-bezier(0.22,1,0.36,1),transform .36s cubic-bezier(0.22,1,0.36,1)}
+
+    .modalhead{position:sticky;top:0;background:#111;display:flex;justify-content:space-between;align-items:center;padding:18px 25px;z-index:2;border-bottom:1px solid #242424}
+    .modalhead button{background:transparent;color:white;border:1px solid #777;padding:8px 12px;transition:background .2s,color .2s,border-color .2s}
+    .modalhead button:hover{background:#fff;color:#000;border-color:#fff}
     .modalbody{padding:20px 25px 35px}
     .modalbody p{line-height:1.7;color:#ddd}
     .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
@@ -90,7 +96,7 @@
     @media(max-width:1100px){header{align-items:flex-start;flex-wrap:wrap;background:#000000ee;padding:14px 18px}.right{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{gap:10px;justify-content:flex-start}nav a{font-size:9px}}
     @media(max-width:800px){header{align-items:flex-start;flex-wrap:wrap;background:#000000ee;padding:14px 18px}.right{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{gap:10px;justify-content:flex-start}nav a{font-size:9px}.hero{min-height:82svh;padding:170px 20px 65px;background-position:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.about img{max-width:430px}.wrap{padding:65px 20px}.laurels-row{gap:14px}.laurels-row img{height:clamp(100px,22vw,160px)}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.hero h1{font-size:clamp(46px,12vw,76px)}.gallery{grid-template-columns:1fr}.gallery img{height:auto}.card h3{font-size:19px}.laurels-row{gap:10px}.laurels-row img{height:clamp(76px,23vw,115px)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,.overlay-backdrop,.overlay-panel,.btn,.filters button,.press-links a,.direct-email-link,.contactlinks a,.modalhead button{transition:none}}
   </style>
 </head>
 <body>
@@ -203,43 +209,47 @@
     </div>
   </footer>
 
-  <dialog id="filmDialog">
-    <div class="modalhead">
-      <strong id="modalTitle"></strong>
-      <button id="closeModal">Close</button>
+  <div class="overlay-backdrop" id="filmDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="overlay-panel">
+      <div class="modalhead">
+        <strong id="modalTitle"></strong>
+        <button type="button" id="closeModal">Close</button>
+      </div>
+      <div class="modalbody">
+        <div id="modalMeta" class="eyebrow"></div>
+        <p id="modalDesc"></p>
+        <div id="modalLink"></div>
+        <h3 id="galleryTitle">Gallery</h3>
+        <div class="gallery" id="gallery"></div>
+      </div>
     </div>
-    <div class="modalbody">
-      <div id="modalMeta" class="eyebrow"></div>
-      <p id="modalDesc"></p>
-      <div id="modalLink"></div>
-      <h3 id="galleryTitle">Gallery</h3>
-      <div class="gallery" id="gallery"></div>
-    </div>
-  </dialog>
+  </div>
 
-  <dialog id="legalDialog">
-    <div class="modalhead">
-      <strong id="legalTitle">Impressum</strong>
-      <button type="button" id="closeLegal">Close</button>
+  <div class="overlay-backdrop" id="legalDialog" role="dialog" aria-modal="true" aria-labelledby="legalTitle" aria-hidden="true">
+    <div class="overlay-panel">
+      <div class="modalhead">
+        <strong id="legalTitle">Impressum</strong>
+        <button type="button" id="closeLegal">Close</button>
+      </div>
+      <div class="modalbody">
+        <p id="legalIntro">Angaben im Impressum (bitte eigene Daten eintragen):</p>
+        <p>
+          <strong>Verantwortlich / Name:</strong><br>
+          [Vollständiger Name / Vor- und Nachname]<br>
+          Esifilm production<br>
+          [Stadt und Stadtteil, z. B. Stuttgart – Bad Cannstatt], Deutschland
+        </p>
+        <p>
+          <strong>Kontakt:</strong><br>
+          E-Mail: [Ihre E-Mail-Adresse]<br>
+          Telefon: [Ihre Telefonnummer]
+        </p>
+        <p>
+          <strong>Hinweis:</strong> Für ein vollständig rechtssicheres Impressum nach § 5 DDG wird in Deutschland grundsätzlich eine vollständige ladungsfähige Postanschrift (Straße und Hausnummer) benötigt. Bitte prüfen Sie Ihre Angaben ggf. mit einem seriösen Generator oder rechtlicher Beratung.
+        </p>
+      </div>
     </div>
-    <div class="modalbody">
-      <p id="legalIntro">Angaben im Impressum (bitte eigene Daten eintragen):</p>
-      <p>
-        <strong>Verantwortlich / Name:</strong><br>
-        [Vollständiger Name / Vor- und Nachname]<br>
-        Esifilm production<br>
-        [Stadt und Stadtteil, z. B. Stuttgart – Bad Cannstatt], Deutschland
-      </p>
-      <p>
-        <strong>Kontakt:</strong><br>
-        E-Mail: [Ihre E-Mail-Adresse]<br>
-        Telefon: [Ihre Telefonnummer]
-      </p>
-      <p>
-        <strong>Hinweis:</strong> Für ein vollständig rechtssicheres Impressum nach § 5 DDG wird in Deutschland grundsätzlich eine vollständige ladungsfähige Postanschrift (Straße und Hausnummer) benötigt. Bitte prüfen Sie Ihre Angaben ggf. mit einem seriösen Generator oder rechtlicher Beratung.
-      </p>
-    </div>
-  </dialog>
+  </div>
 
   <script>
     const T = {
@@ -250,7 +260,7 @@
     };
 
     const films = [
-      {"id": "sound", "en": "Sound Creator", "de": "Klangschöpfer", "year": "2023", "kind": "doc", "video": "Nu-rYFz4BeM", "images": ["soundposter.webp", "sound.webp", "sound2.webp", "sound3.webp"], "poster": "soundposter.webp", "desc": {"en": "A documentary about mandolin maker Alfred and the creation of a new mandoloncello, culminating in its first performance.", "de": "Ein Dokumentarfilm über den Mandolinenbauer Alfred und den Bau eines neuartigen Mandoloncellos bis zum ersten Erklingen.", "es": "Un documental sobre el lutier Alfred y la construcción de un nuevo mandoloncello, hasta escuchar su sonido por primera vez.", "fr": "Un documentaire sur le luthier Alfred et la création d’un nouveau mandoloncelle, jusqu’à ses premières notes."}},
+      {"id": "sound", "en": "Sound Creator", "de": "Klangschöpfer", "year": "2023", "kind": "doc", "video": "Nu-rYFz4BeM", "images": ["soundposter.webp", "sound.webp", "sound2.webp", "sound3.webp"], "poster": "soundposter.webp", "desc": {"en": "A documentary about mandolin maker Alfred and the creation of a new mandoloncello, culminating in its first performance.", "de": "Ein Dokumentarfilm über den Mandolinenbauer Alfred und den Bau eines neuartigen Mandoloncellos bis zum ersten Erklingen.", "es": "Un documental sobre el lutier Alfred y la construcción de un nuevo mandoloncello, hasta escuchar su sonido por primera vez.", "fr": "Un documentaire sur le luthier Alfred et la creación d’un nouveau mandoloncelle, jusqu’à ses premières notes."}},
       {"id": "entity", "en": "Entity", "de": "Entity", "year": "2023", "kind": "music", "video": "", "images": ["entity.webp", "entity2.webp", "entity3.jpg", "entity4.webp"], "poster": "entity.webp", "desc": {"en": "A music video directed by Esmail Rezai.", "de": "Ein Musikvideo unter der Regie von Esmail Rezai.", "es": "Un videoclip dirigido por Esmail Rezai.", "fr": "Un clip musical réalisé par Esmail Rezai."}},
       {"id": "red", "en": "Red Scent", "de": "Roter Duft", "year": "2017", "kind": "doc", "video": "KPQfhbQsEpk", "images": ["redposter.webp", "red.webp", "red2.webp", "red3.webp"], "poster": "redposter.webp", "desc": {"en": "A journey into European saffron cultivation, following growers in Germany and Switzerland and exploring the remarkable plant.", "de": "Eine Reise zum Safrananbau in Europa: Der Film begleitet Bauern in Deutschland und der Schweiz und erkundet die besondere Pflanze.", "es": "Un viaje por el cultivo del azafrán en Europa, acompañando a productores de Alemania y Suiza.", "fr": "Un voyage au cœur de la culture du safran en Europe, auprès de producteurs en Allemagne et en Suisse."}},
       {"id": "play", "en": "Play Offs", "de": "Play Offs", "year": "2011", "kind": "short", "video": "c-2mmvcHUHg", "images": ["playposter.webp", "play.webp", "play2.webp", "play3.webp"], "poster": "playposter.webp", "desc": {"en": "A young mother confronts time and an opponent in a symbolic squash match, balancing personal ambition and motherhood.", "de": "Eine junge Mutter kämpft in einem symbolischen Squashmatch gegen die Zeit und eine Gegnerin, zwischen eigenen Zielen und Mutterschaft.", "es": "Una joven madre se enfrenta al tiempo y a una rival en un partido de squash simbólico, entre sus aspiraciones y la maternidad.", "fr": "Une jeune mère affronte le temps et une adversaire dans un match de squash symbolique, entre ambitions et maternité."}},
@@ -262,13 +272,47 @@
     ];
 
     let lang = 'en', filter = 'all';
+    const closeTimers = new WeakMap();
     const $ = id => document.getElementById(id);
     const tr = () => T[lang] || T.en;
     function title(f) { return lang === 'de' ? f.de : f.en; }
 
+    function openOverlay(el) {
+      if (!el) return;
+      const prevTimer = closeTimers.get(el);
+      if (prevTimer) {
+        clearTimeout(prevTimer);
+        closeTimers.delete(el);
+      }
+      el.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        el.classList.add('is-open');
+        const panel = el.querySelector('.overlay-panel');
+        if (panel) panel.scrollTop = 0;
+      });
+    }
+
+    function closeOverlay(el, afterClose) {
+      if (!el) return;
+      el.classList.remove('is-open');
+      el.setAttribute('aria-hidden', 'true');
+      const prevTimer = closeTimers.get(el);
+      if (prevTimer) clearTimeout(prevTimer);
+      const timer = setTimeout(() => {
+        closeTimers.delete(el);
+        if (typeof afterClose === 'function') afterClose();
+      }, 290);
+      closeTimers.set(el, timer);
+    }
+
     function closeFilmModal() {
-      if ($('modalLink')) $('modalLink').replaceChildren();
-      if ($('filmDialog') && $('filmDialog').open) $('filmDialog').close();
+      closeOverlay($('filmDialog'), () => {
+        if ($('modalLink')) $('modalLink').replaceChildren();
+      });
+    }
+
+    function closeLegalModal() {
+      closeOverlay($('legalDialog'));
     }
 
     function render() {
@@ -374,20 +418,18 @@
         im.loading = 'lazy';
         $('gallery').append(im);
       }
-      if ($('filmDialog') && typeof $('filmDialog').showModal === 'function') {
-        $('filmDialog').showModal();
-      }
+      openOverlay($('filmDialog'));
     }
 
-    if ($('openImprint') && $('legalDialog') && typeof $('legalDialog').showModal === 'function') {
-      $('openImprint').onclick = () => $('legalDialog').showModal();
+    if ($('openImprint') && $('legalDialog')) {
+      $('openImprint').onclick = () => openOverlay($('legalDialog'));
     }
-    if ($('closeLegal') && $('legalDialog')) {
-      $('legalDialog').onclick = () => $('legalDialog').close();
+    if ($('closeLegal')) {
+      $('closeLegal').onclick = closeLegalModal;
     }
     if ($('legalDialog')) {
       $('legalDialog').addEventListener('click', e => {
-        if (e.target === $('legalDialog')) $('legalDialog').close();
+        if (e.target === $('legalDialog')) closeLegalModal();
       });
     }
 
@@ -400,10 +442,13 @@
       $('filmDialog').addEventListener('click', e => {
         if (e.target === $('filmDialog')) closeFilmModal();
       });
-      $('filmDialog').addEventListener('close', () => {
-        if ($('modalLink')) $('modalLink').replaceChildren();
-      });
     }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if ($('filmDialog') && $('filmDialog').classList.contains('is-open')) closeFilmModal();
+        if ($('legalDialog') && $('legalDialog').classList.contains('is-open')) closeLegalModal();
+      }
+    });
     if ($('year')) $('year').textContent = new Date().getFullYear();
     render();
   </script>
